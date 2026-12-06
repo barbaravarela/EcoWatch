@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoWatch — Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="d-flex justify-content-center align-items-center login-tela">
+    <section class="login-card" aria-label="Formulário de login">
+      <h1 class="titulo-marca">ECOWATCH</h1>
+      <img src="img/Logo.png" alt="Logo EcoWatch" class="login-logo" />
+      <h2 class="titulo-login">LOGIN</h2>
+
+      <form id="formLogin" novalidate>
+        <div class="grupo-campo">
+          <label for="email" class="rotulo-campo">E-mail:</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="campo-texto"
+            placeholder="Texto"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="grupo-campo">
+          <label for="senha" class="rotulo-campo">Senha:</label>
+          <input
+            type="password"
+            id="senha"
+            name="senha"
+            class="campo-texto"
+            placeholder="Texto"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <div class="text-center">
+          <a href="#" id="esqueciSenha" class="link-esqueci">Esqueci minha senha</a>
+        </div>
+
+        <div class="area-botoes">
+          <button type="submit" id="btnEntrar" class="botao-base botao-entrar" disabled>
+            Entrar
+          </button>
+        </div>
+
+        <p id="mensagemStatus" class="mensagem-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const formLogin = document.getElementById("formLogin");
+    const campoEmail = document.getElementById("email");
+    const campoSenha = document.getElementById("senha");
+    const btnEntrar = document.getElementById("btnEntrar");
+    const linkEsqueciSenha = document.getElementById("esqueciSenha");
+    const mensagemStatus = document.getElementById("mensagemStatus");
+
+    function atualizarEstadoBotao() {
+      const emailPreenchido = campoEmail.value.trim().length > 0;
+      const senhaPreenchida = campoSenha.value.trim().length > 0;
+      btnEntrar.disabled = !(emailPreenchido && senhaPreenchida);
+    }
+
+    function validarEmail(valor) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor.trim());
+    }
+
+    campoEmail.addEventListener("input", () => {
+      atualizarEstadoBotao();
+      mensagemStatus.textContent = "";
+    });
+
+    campoSenha.addEventListener("input", () => {
+      atualizarEstadoBotao();
+      mensagemStatus.textContent = "";
+    });
+
+    formLogin.addEventListener("submit", (evento) => {
+      evento.preventDefault();
+
+      if (!validarEmail(campoEmail.value)) {
+        mensagemStatus.textContent = "Informe um e-mail válido.";
+        campoEmail.focus();
+        return;
+      }
+
+      if (campoSenha.value.trim().length < 4) {
+        mensagemStatus.textContent = "A senha deve ter ao menos 4 caracteres.";
+        campoSenha.focus();
+        return;
+      }
+
+      localStorage.setItem("ecowatchOperadorEmail", campoEmail.value.trim());
+      mensagemStatus.textContent = "Autenticando...";
+      window.location.href = "monitoramento.html";
+    });
+
+    linkEsqueciSenha.addEventListener("click", (evento) => {
+      evento.preventDefault();
+      const emailAtual = campoEmail.value.trim();
+      if (emailAtual) {
+        mensagemStatus.textContent = `Instruções enviadas para ${emailAtual}.`;
+      } else {
+        mensagemStatus.textContent = "Digite seu e-mail para recuperar a senha.";
+      }
+    });
+
+    atualizarEstadoBotao();
+  </script>
+</body>
+</html>

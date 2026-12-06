@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoWatch - Monitoramento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/monitoramento.css" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <header class="topo-navbar">
+    <div class="container-fluid px-3 px-lg-4 topo-navbar-container">
+      <div class="topo-navbar-cabecalho">
+        <a href="index.html" class="marca-link d-inline-flex align-items-center gap-2">
+          <img src="img/Logo.png" alt="Logo EcoWatch" class="marca-logo" />
+          <span>ECOWATCH</span>
+        </a>
+
+        <button
+          type="button"
+          class="btn-menu-mobile"
+          id="btnMenuMobile"
+          aria-label="Abrir menu de navegação"
+          aria-controls="menuNavegacao"
+          aria-expanded="false"
+        >
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="menu-navegacao" id="menuNavegacao">
+        <nav class="links-navegacao" aria-label="Navegação principal">
+          <a href="monitoramento.html" class="nav-item-link ativo">Monitoramento</a>
+          <a href="#" class="nav-item-link">Gerenciar Alertas</a>
+          <a href="#" class="nav-item-link">Validar Incidentes</a>
+        </nav>
+
+        <div class="acoes-topo">
+          <div class="caixa-busca-topo d-flex align-items-center gap-2" id="caixaBuscaTopo">
+            <i class="bi bi-search"></i>
+            <input
+              type="text"
+              id="buscaGlobal"
+              class="input-busca-topo"
+              placeholder="Buscar"
+              data-placeholder-padrao="Buscar"
+              data-placeholder-ativo="Digite..."
+            />
+            <button type="button" id="limparBuscaGlobal" class="btn-limpar-busca align-items-center justify-content-center" aria-label="Limpar busca">
+              <i class="bi bi-x-circle"></i>
+            </button>
+          </div>
+
+          <a href="index.html" aria-label="Perfil do operador" class="icone-perfil d-inline-flex align-items-center">
+            <i class="bi bi-person-circle"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="conteudo-principal container-fluid px-3 px-lg-4 d-flex flex-column flex-grow-1 gap-3">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-8 col-lg-5 d-flex justify-content-center">
+        <div class="custom-select-wrapper wrapper-select-floresta" id="wrapperFloresta">
+          <input type="hidden" id="selectFloresta" value="" />
+          <button type="button" class="select-floresta d-flex align-items-center justify-content-between" aria-haspopup="listbox" id="btnFloresta" aria-expanded="false">
+            <span id="textoFloresta">Selecionar floresta</span>
+            <i class="bi bi-chevron-down seta-select-floresta" aria-hidden="true"></i>
+          </button>
+          <ul class="custom-select-menu menu-floresta" id="menuFloresta" role="listbox">
+            <li class="custom-select-option" data-value="" data-label="Selecionar floresta" role="option">
+              Selecionar floresta
+            </li>
+            <li class="custom-select-option" data-value="brasilia" data-label="Floresta Nacional de Brasilia" role="option">
+              Floresta Nacional de Brasilia
+            </li>
+            <li class="custom-select-option" data-value="canela" data-label="Floresta Nacional de Canela" role="option">
+              Floresta Nacional de Canela
+            </li>
+            <li class="custom-select-option" data-value="carajas" data-label="Floresta Nacional de Carajás" role="option">
+              Floresta Nacional de Carajás
+            </li>
+            <li class="custom-select-option" data-value="ipanema" data-label="Floresta Nacional de Ipanema" role="option">
+              Floresta Nacional de Ipanema
+            </li>
+            <li class="custom-select-option" data-value="irati" data-label="Floresta Nacional de Irati" role="option">
+              Floresta Nacional de Irati
+            </li>
+            <li class="custom-select-option" data-value="tapajos" data-label="Floresta Nacional do Tapajós" role="option">
+              Floresta Nacional do Tapajós
+            </li>
+            <li class="custom-select-option" data-value="mario-xavier" data-label="Floresta Nacional Mário Xavier" role="option">
+              Floresta Nacional Mário Xavier
+            </li>
+            <li class="custom-select-option" data-value="tijuca" data-label="Parque Nacional da Tijuca" role="option">
+              Parque Nacional da Tijuca
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <section id="conteudoMonitoramento" class="row justify-content-center align-items-stretch g-3 g-lg-4 flex-grow-1 d-none" aria-label="Painel de monitoramento">
+      <div class="col-12 col-lg-5 col-xl-4 d-flex flex-column">
+        <aside class="painel-placas d-flex flex-column gap-2 flex-grow-1">
+          <div class="busca-placa-box d-flex align-items-center gap-2" id="caixaBuscaPlaca">
+            <i class="bi bi-search"></i>
+            <input
+              type="text"
+              id="buscaPlaca"
+              class="input-busca-placa"
+              placeholder="Buscar placa"
+              data-placeholder-padrao="Buscar placa"
+              data-placeholder-ativo="Digite..."
+            />
+            <button type="button" id="limparBuscaPlaca" class="btn-limpar-busca align-items-center justify-content-center" aria-label="Limpar busca de placa">
+              <i class="bi bi-x-circle"></i>
+            </button>
+          </div>
+
+          <div class="custom-select-wrapper wrapper-select-status" id="wrapperStatusFiltro">
+            <input type="hidden" id="filtroStatus" value="todos" />
+            <button type="button" class="select-status-filtro d-flex align-items-center justify-content-between" aria-haspopup="listbox" id="btnFiltroStatus" aria-expanded="false">
+              <span id="textoFiltroStatus">Todos os status</span>
+              <i class="bi bi-chevron-down seta-select-status" aria-hidden="true"></i>
+            </button>
+            <ul class="custom-select-menu menu-status-filtro" id="menuFiltroStatus" role="listbox">
+              <li class="custom-select-option" data-value="todos" data-label="Todos os status" role="option">
+                Todos os status
+              </li>
+              <li class="custom-select-option" data-value="online" data-label="Online" role="option">
+                Online
+              </li>
+              <li class="custom-select-option" data-value="offline" data-label="Offline" role="option">
+                Offline
+              </li>
+              <li class="custom-select-option" data-value="alerta" data-label="Em alerta" role="option">
+                Em alerta
+              </li>
+            </ul>
+          </div>
+
+          <div class="lista-placas d-flex flex-column gap-2">
+            <div class="card-placa d-flex align-items-center justify-content-between gap-2" data-placa="F06-P01" data-status-atual="online">
+              <span class="nome-placa">Placa F06-P01</span>
+              <div class="dropdown">
+                <button class="btn-status-placa d-inline-flex align-items-center justify-content-between gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  <span class="bola-status bola-online"></span>
+                  <span>Online</span>
+                  <i class="bi bi-chevron-down seta-status"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end menu-status-opcoes">
+                  <li><a class="dropdown-item status-option" data-status="online">Online</a></li>
+                  <li><a class="dropdown-item status-option" data-status="offline">Offline</a></li>
+                  <li><a class="dropdown-item status-option" data-status="alerta">Em alerta</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="card-placa d-flex align-items-center justify-content-between gap-2" data-placa="F06-P02" data-status-atual="online">
+              <span class="nome-placa">Placa F06-P02</span>
+              <div class="dropdown">
+                <button class="btn-status-placa d-inline-flex align-items-center justify-content-between gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  <span class="bola-status bola-online"></span>
+                  <span>Online</span>
+                  <i class="bi bi-chevron-down seta-status"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end menu-status-opcoes">
+                  <li><a class="dropdown-item status-option" data-status="online">Online</a></li>
+                  <li><a class="dropdown-item status-option" data-status="offline">Offline</a></li>
+                  <li><a class="dropdown-item status-option" data-status="alerta">Em alerta</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="card-placa d-flex align-items-center justify-content-between gap-2" data-placa="F06-P03" data-status-atual="online">
+              <span class="nome-placa">Placa F06-P03</span>
+              <div class="dropdown">
+                <button class="btn-status-placa d-inline-flex align-items-center justify-content-between gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  <span class="bola-status bola-online"></span>
+                  <span>Online</span>
+                  <i class="bi bi-chevron-down seta-status"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end menu-status-opcoes">
+                  <li><a class="dropdown-item status-option" data-status="online">Online</a></li>
+                  <li><a class="dropdown-item status-option" data-status="offline">Offline</a></li>
+                  <li><a class="dropdown-item status-option" data-status="alerta">Em alerta</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="card-placa d-flex align-items-center justify-content-between gap-2" data-placa="F06-P04" data-status-atual="offline">
+              <span class="nome-placa">Placa F06-P04</span>
+              <div class="dropdown">
+                <button class="btn-status-placa d-inline-flex align-items-center justify-content-between gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  <span class="bola-status bola-offline"></span>
+                  <span>Offline</span>
+                  <i class="bi bi-chevron-down seta-status"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end menu-status-opcoes">
+                  <li><a class="dropdown-item status-option" data-status="online">Online</a></li>
+                  <li><a class="dropdown-item status-option" data-status="offline">Offline</a></li>
+                  <li><a class="dropdown-item status-option" data-status="alerta">Em alerta</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="card-placa d-flex align-items-center justify-content-between gap-2" data-placa="F06-P05" data-status-atual="online">
+              <span class="nome-placa">Placa F06-P05</span>
+              <div class="dropdown">
+                <button class="btn-status-placa d-inline-flex align-items-center justify-content-between gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  <span class="bola-status bola-online"></span>
+                  <span>Online</span>
+                  <i class="bi bi-chevron-down seta-status"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end menu-status-opcoes">
+                  <li><a class="dropdown-item status-option" data-status="online">Online</a></li>
+                  <li><a class="dropdown-item status-option" data-status="offline">Offline</a></li>
+                  <li><a class="dropdown-item status-option" data-status="alerta">Em alerta</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="card-placa d-flex align-items-center justify-content-between gap-2" data-placa="F06-P06" data-status-atual="alerta">
+              <span class="nome-placa">Placa F06-P06</span>
+              <div class="dropdown">
+                <button class="btn-status-placa d-inline-flex align-items-center justify-content-between gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  <span class="bola-status bola-alerta"></span>
+                  <span>Em alerta</span>
+                  <i class="bi bi-chevron-down seta-status"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end menu-status-opcoes">
+                  <li><a class="dropdown-item status-option" data-status="online">Online</a></li>
+                  <li><a class="dropdown-item status-option" data-status="offline">Offline</a></li>
+                  <li><a class="dropdown-item status-option" data-status="alerta">Em alerta</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="col-12 col-lg-7 col-xl-6 d-flex align-items-center justify-content-center">
+        <div class="area-mapa d-flex align-items-center justify-content-center w-100 h-100">
+          <div class="moldura-mapa">
+            <img src="img/Floresta_tapajós.png" alt="Mapa da Floresta Nacional do Tapajós" class="imagem-mapa" />
+
+            <span id="ponto-F06-P01" title="Placa F06-P01" class="ponto-mapa bola-online" style="top: 16%; left: 51%;"></span>
+            <span id="ponto-F06-P02" title="Placa F06-P02" class="ponto-mapa bola-online" style="top: 38%; left: 44%;"></span>
+            <span id="ponto-F06-P03" title="Placa F06-P03" class="ponto-mapa bola-online" style="top: 56%; left: 58%;"></span>
+            <span id="ponto-F06-P04" title="Placa F06-P04" class="ponto-mapa bola-offline" style="top: 44%; left: 51%;"></span>
+            <span id="ponto-F06-P05" title="Placa F06-P05" class="ponto-mapa bola-online" style="top: 66%; left: 50%;"></span>
+            <span id="ponto-F06-P06" title="Placa F06-P06" class="ponto-mapa bola-alerta" style="top: 84%; left: 45%;"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const selectFloresta = document.getElementById("selectFloresta");
+    const btnFloresta = document.getElementById("btnFloresta");
+    const textoFloresta = document.getElementById("textoFloresta");
+    const menuFloresta = document.getElementById("menuFloresta");
+
+    const filtroStatus = document.getElementById("filtroStatus");
+    const btnFiltroStatus = document.getElementById("btnFiltroStatus");
+    const textoFiltroStatus = document.getElementById("textoFiltroStatus");
+    const menuFiltroStatus = document.getElementById("menuFiltroStatus");
+
+    const conteudoMonitoramento = document.getElementById("conteudoMonitoramento");
+    const buscaGlobal = document.getElementById("buscaGlobal");
+    const caixaBuscaTopo = document.getElementById("caixaBuscaTopo");
+    const limparBuscaGlobal = document.getElementById("limparBuscaGlobal");
+    const buscaPlaca = document.getElementById("buscaPlaca");
+    const caixaBuscaPlaca = document.getElementById("caixaBuscaPlaca");
+    const limparBuscaPlaca = document.getElementById("limparBuscaPlaca");
+    const btnMenuMobile = document.getElementById("btnMenuMobile");
+    const menuNavegacao = document.getElementById("menuNavegacao");
+
+    function atualizarOpcaoSelecionada(menuEl, atributo, valor) {
+      menuEl.querySelectorAll(".custom-select-option").forEach(function (opcao) {
+        const selecionada = opcao.getAttribute(atributo) === valor;
+        opcao.classList.toggle("selecionado", selecionada);
+        opcao.setAttribute("aria-selected", selecionada ? "true" : "false");
+      });
+    }
+
+    function configurarDropdownCustomizado(config) {
+      config.btnEl.addEventListener("click", function (event) {
+        event.stopPropagation();
+        const jaAberto = config.menuEl.classList.contains("aberto");
+        fecharTodosDropdownsCustomizados();
+        if (!jaAberto) {
+          atualizarOpcaoSelecionada(config.menuEl, "data-value", config.inputEl.value);
+          config.menuEl.classList.add("aberto");
+          config.btnEl.setAttribute("aria-expanded", "true");
+        }
+      });
+
+      config.menuEl.querySelectorAll(".custom-select-option").forEach(function (opcao) {
+        opcao.addEventListener("click", function (event) {
+          event.stopPropagation();
+          const valor = opcao.getAttribute("data-value");
+          const rotulo = opcao.getAttribute("data-label");
+
+          config.inputEl.value = valor;
+          config.textoEl.textContent = rotulo;
+          atualizarOpcaoSelecionada(config.menuEl, "data-value", valor);
+          config.menuEl.classList.remove("aberto");
+          config.btnEl.setAttribute("aria-expanded", "false");
+
+          if (config.aoSelecionar) {
+            config.aoSelecionar(valor, rotulo);
+          }
+        });
+      });
+    }
+
+    function fecharTodosDropdownsCustomizados() {
+      [menuFloresta, menuFiltroStatus].forEach(function (menu) {
+        menu.classList.remove("aberto");
+      });
+      [btnFloresta, btnFiltroStatus].forEach(function (btn) {
+        btn.setAttribute("aria-expanded", "false");
+      });
+    }
+
+    document.addEventListener("click", fecharTodosDropdownsCustomizados);
+
+    btnMenuMobile.addEventListener("click", function () {
+      const menuAberto = menuNavegacao.classList.toggle("aberto");
+      btnMenuMobile.setAttribute("aria-expanded", menuAberto ? "true" : "false");
+      btnMenuMobile.setAttribute(
+        "aria-label",
+        menuAberto ? "Fechar menu de navegação" : "Abrir menu de navegação"
+      );
+      btnMenuMobile.innerHTML = menuAberto
+        ? '<i class="bi bi-x-lg" aria-hidden="true"></i>'
+        : '<i class="bi bi-list" aria-hidden="true"></i>';
+    });
+
+    menuNavegacao.querySelectorAll(".nav-item-link").forEach(function (link) {
+      link.addEventListener("click", function () {
+        menuNavegacao.classList.remove("aberto");
+        btnMenuMobile.setAttribute("aria-expanded", "false");
+        btnMenuMobile.setAttribute("aria-label", "Abrir menu de navegação");
+        btnMenuMobile.innerHTML = '<i class="bi bi-list" aria-hidden="true"></i>';
+      });
+    });
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 991.98) {
+        menuNavegacao.classList.remove("aberto");
+        btnMenuMobile.setAttribute("aria-expanded", "false");
+        btnMenuMobile.setAttribute("aria-label", "Abrir menu de navegação");
+        btnMenuMobile.innerHTML = '<i class="bi bi-list" aria-hidden="true"></i>';
+      }
+    });
+
+    function configurarBuscaInterativa(inputEl, caixaEl, btnLimparEl, aoAlterar) {
+      function atualizarVisualBusca() {
+        const estaAtivo = document.activeElement === inputEl || inputEl.value.trim().length > 0;
+        caixaEl.classList.toggle("ativo", estaAtivo);
+        btnLimparEl.classList.toggle("d-inline-flex", estaAtivo);
+        inputEl.placeholder = estaAtivo
+          ? inputEl.getAttribute("data-placeholder-ativo")
+          : inputEl.getAttribute("data-placeholder-padrao");
+      }
+
+      inputEl.addEventListener("focus", atualizarVisualBusca);
+      inputEl.addEventListener("blur", atualizarVisualBusca);
+      inputEl.addEventListener("input", function () {
+        atualizarVisualBusca();
+        if (aoAlterar) aoAlterar();
+      });
+
+      btnLimparEl.addEventListener("click", function () {
+        inputEl.value = "";
+        atualizarVisualBusca();
+        inputEl.focus();
+        if (aoAlterar) aoAlterar();
+      });
+    }
+
+    configurarDropdownCustomizado({
+      btnEl: btnFloresta,
+      textoEl: textoFloresta,
+      menuEl: menuFloresta,
+      inputEl: selectFloresta,
+      aoSelecionar: function (valor) {
+        if (valor === "tapajos") {
+          conteudoMonitoramento.classList.remove("d-none");
+        } else {
+          conteudoMonitoramento.classList.add("d-none");
+        }
+      }
+    });
+
+    const statusConfig = {
+      online: {
+        classeBola: "bola-online",
+        texto: "Online"
+      },
+      offline: {
+        classeBola: "bola-offline",
+        texto: "Offline"
+      },
+      alerta: {
+        classeBola: "bola-alerta",
+        texto: "Em alerta"
+      }
+    };
+
+    function aplicarFiltrosPlacas() {
+      const termoPlaca = buscaPlaca.value.trim().toLowerCase();
+      const termoGlobal = buscaGlobal.value.trim().toLowerCase();
+      const statusAlvo = filtroStatus.value;
+
+      document.querySelectorAll(".card-placa").forEach(function (card) {
+        const textoPlaca = card.querySelector(".nome-placa").textContent.toLowerCase();
+        const statusAtual = card.getAttribute("data-status-atual");
+        const correspondePlaca = textoPlaca.includes(termoPlaca);
+        const correspondeGlobal =
+          termoGlobal.length === 0 ||
+          textoPlaca.includes(termoGlobal) ||
+          statusAtual.includes(termoGlobal);
+        const correspondeStatus = statusAlvo === "todos" || statusAtual === statusAlvo;
+
+        card.classList.toggle(
+          "d-none",
+          !(correspondePlaca && correspondeGlobal && correspondeStatus)
+        );
+      });
+    }
+
+    configurarDropdownCustomizado({
+      btnEl: btnFiltroStatus,
+      textoEl: textoFiltroStatus,
+      menuEl: menuFiltroStatus,
+      inputEl: filtroStatus,
+      aoSelecionar: aplicarFiltrosPlacas
+    });
+
+    configurarBuscaInterativa(buscaPlaca, caixaBuscaPlaca, limparBuscaPlaca, aplicarFiltrosPlacas);
+    configurarBuscaInterativa(buscaGlobal, caixaBuscaTopo, limparBuscaGlobal, aplicarFiltrosPlacas);
+
+    document.querySelectorAll(".card-placa").forEach(function (cardPlaca) {
+      const statusAtual = cardPlaca.getAttribute("data-status-atual");
+      cardPlaca.querySelectorAll(".status-option").forEach(function (opcao) {
+        const selecionada = opcao.getAttribute("data-status") === statusAtual;
+        opcao.classList.toggle("selecionado", selecionada);
+        opcao.setAttribute("aria-selected", selecionada ? "true" : "false");
+      });
+    });
+
+    document.querySelectorAll(".status-option").forEach(function (opcao) {
+      opcao.addEventListener("click", function (event) {
+        event.preventDefault();
+
+        const statusSelecionado = opcao.getAttribute("data-status");
+        const config = statusConfig[statusSelecionado];
+        const cardPlaca = opcao.closest("[data-placa]");
+        const codigoPlaca = cardPlaca.getAttribute("data-placa");
+        const botaoDropdown = opcao.closest(".dropdown").querySelector(".btn-status-placa");
+        const pontoMapa = document.getElementById("ponto-" + codigoPlaca);
+
+        cardPlaca.setAttribute("data-status-atual", statusSelecionado);
+        cardPlaca.querySelectorAll(".status-option").forEach(function (item) {
+          const selecionada = item.getAttribute("data-status") === statusSelecionado;
+          item.classList.toggle("selecionado", selecionada);
+          item.setAttribute("aria-selected", selecionada ? "true" : "false");
+        });
+
+        botaoDropdown.innerHTML =
+          '<span class="bola-status ' +
+          config.classeBola +
+          '"></span><span>' +
+          config.texto +
+          '</span><i class="bi bi-chevron-down seta-status"></i>';
+
+        if (pontoMapa) {
+          pontoMapa.classList.remove("bola-online", "bola-offline", "bola-alerta");
+          pontoMapa.classList.add(config.classeBola);
+        }
+
+        aplicarFiltrosPlacas();
+      });
+    });
+  </script>
+</body>
+</html>
